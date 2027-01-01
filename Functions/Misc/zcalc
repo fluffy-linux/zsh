@@ -1,4 +1,4 @@
-#!/bin/zsh -i
+#!/sw/zsh-core/bin/zsh -i
 #
 # Zsh calculator.  Understands most ordinary arithmetic expressions.
 # Line editing and history are available. A blank line or `q' quits.

@@ -1,4 +1,4 @@
-#!/bin/zsh -f
+#!/sw/zsh-core/bin/zsh -f
 
 [[ -o interactive ]] && {
     local -hi ARGC		# local is a no-op outside of a function

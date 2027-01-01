@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/zsh-core/bin/zsh
 # harden a link (convert it to a singly linked file)
 cp $1 $1.foo
 rm $1

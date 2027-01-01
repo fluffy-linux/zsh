@@ -1,4 +1,4 @@
-#!/bin/zsh -fi
+#!/sw/zsh-core/bin/zsh -fi
 # A zsh sticky-note ("post-it") application.  Load this file as a function:
 #    autoload -Uz sticky-note
 #

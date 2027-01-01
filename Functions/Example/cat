@@ -1,4 +1,4 @@
-#!/bin/zsh -f
+#!/sw/zsh-core/bin/zsh -f
 
 local file
 

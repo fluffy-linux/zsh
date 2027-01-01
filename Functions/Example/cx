@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/zsh-core/bin/zsh
 #
 # zsh shell function to make its arguments executable
 # also works as a sh script

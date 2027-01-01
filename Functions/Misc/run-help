@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/sw/zsh-core/bin/zsh
 #
 # Figure out where to get the best help, and get it.
 #

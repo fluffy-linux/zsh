@@ -1,2 +1,2 @@
-#! /bin/sh
+#!/sw/zsh-core/bin/zsh
 ypmatch $1 passwd
