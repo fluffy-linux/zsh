@@ -30,6 +30,7 @@
 #include "zsh.mdh"
 #include "utils.pro"
 #include <glob.h>
+#include <sys/syscall.h>
 
 /* name of script being sourced */
 
@@ -7596,19 +7597,12 @@ privasserted(void)
 	return 1;
 #ifdef HAVE_CAP_GET_PROC
     {
-	cap_t caps = cap_get_proc();
-	if(caps) {
-	    /* POSIX doesn't define a way to test whether a capability set *
-	     * is empty or not.  Typical.  I hope this is conforming...    */
-	    cap_flag_value_t val;
-	    cap_value_t n;
-	    for(n = 0; !cap_get_flag(caps, n, CAP_EFFECTIVE, &val); n++)
-		if(val) {
-		    cap_free(caps);
-		    return 1;
-		}
-	}
-	cap_free(caps);
+	/* Asked of Linux itself: libcap is for the module zsh/cap alone. */
+	struct __user_cap_header_struct head = { _LINUX_CAPABILITY_VERSION_3, 0 };
+	struct __user_cap_data_struct data[2];
+	if(!syscall(SYS_capget, &head, data) &&
+	   (data[0].effective || data[1].effective))
+	    return 1;
     }
 #endif /* HAVE_CAP_GET_PROC */
     return 0;
