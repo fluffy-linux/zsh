@@ -583,9 +583,10 @@ zexecve(char *pth, char **argv, char **newenvp)
 			     */
 			    *--args = "-";
 			}
+			/* zsh, called sh, is one */
 			*--args = "sh";
 			winch_unblock();
-			execve("/bin/sh", args, newenvp);
+			execve("/proc/self/exe", args, newenvp);
 		    }
 		}
 	    } else
