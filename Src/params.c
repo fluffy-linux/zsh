@@ -4098,7 +4098,7 @@ arrvarsetfn(Param pm, char **x)
 	if (x)
 	    arrfixenv(pm->ename, x);
 	else if (*dptr == path)
-	    pathchecked = path;
+	    cmdnamtab->emptytable(cmdnamtab);
     }
 }
 

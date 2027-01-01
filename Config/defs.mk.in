@@ -42,6 +42,8 @@ exec_prefix     = @exec_prefix@
 bindir          = @bindir@
 libdir          = @libdir@
 MODDIR          = $(libdir)/$(tzsh)/$(VERSION)
+# where zsh looks for modules: may have a "*" for every package
+modsearchdir    = $(MODDIR)
 infodir         = @infodir@
 mandir          = @mandir@
 datarootdir     = @datarootdir@

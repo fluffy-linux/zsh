@@ -980,12 +980,7 @@ setupvals(char *cmd, char *runscript, char *zsh_name)
     srand((unsigned int)(shtimer.tv_sec + shtimer.tv_usec)); /* seed $RANDOM */
 
     /* Set default path */
-    path    = (char **) zalloc(sizeof(*path) * 5);
-    path[0] = ztrdup("/bin");
-    path[1] = ztrdup("/usr/bin");
-    path[2] = ztrdup("/usr/ucb");
-    path[3] = ztrdup("/usr/local/bin");
-    path[4] = NULL;
+    path    = colonsplit(DEFAULT_PATH, 0);
 
     cdpath   = mkarray(NULL);
     manpath  = mkarray(NULL);
@@ -1041,13 +1036,21 @@ setupvals(char *cmd, char *runscript, char *zsh_name)
 #  endif
 # endif
     *fpathptr = NULL;
+    fpathptr = zarrdup(expandpath(fpath));
+    freearray(fpath);
+    fpath = fpathptr;
 #else /* FPATH_NEEDS_INIT */
     fpath    = mkarray(NULL);
 #endif /* FPATH_NEEDS_INIT */
 
     mailpath = mkarray(NULL);
     psvar    = mkarray(NULL);
-    module_path = mkarray(ztrdup(MODULE_DIR));
+    module_path = colonsplit(MODULE_DIR, 0);
+    {
+	char **dirs = zarrdup(expandpath(module_path));
+	freearray(module_path);
+	module_path = dirs;
+    }
     modulestab = newmoduletable(17, "modules");
     linkedmodules = znewlinklist();
 

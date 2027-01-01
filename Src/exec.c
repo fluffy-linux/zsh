@@ -651,30 +651,14 @@ commandnotfound(char *arg0, LinkList args)
 static char *
 search_defpath(char *cmd, char *pbuf, int plen)
 {
-    char *ps = DEFAULT_PATH, *pe = NULL, *s;
+    char **defpath = colonsplit(DEFAULT_PATH, 0), **pp;
 
-    for (ps = DEFAULT_PATH; ps; ps = pe ? pe+1 : NULL) {
-	pe = strchr(ps, ':');
-	if (*ps == '/') {
-	    s = pbuf;
-	    if (pe) {
-		if (pe - ps >= plen)
-		    continue;
-		struncpy(&s, ps, pe-ps);
-	    } else {
-		if (strlen(ps) >= plen)
-		    continue;
-		strucpy(&s, ps);
-	    }
-	    *s++ = '/';
-	    if ((s - pbuf) + strlen(cmd) >= plen)
-		continue;
-	    strucpy(&s, cmd);
-	    if (iscom(pbuf))
-		return pbuf;
-	}
-    }
-    return NULL;
+    for (pp = expandpath(defpath); *pp; pp++)
+	if (**pp == '/' && snprintf(pbuf, plen, "%s/%s", *pp, cmd) < plen &&
+	    iscom(pbuf))
+	    break;
+    freearray(defpath);
+    return *pp ? pbuf : NULL;
 }
 
 /* execute an external command */
@@ -797,7 +781,7 @@ execute(LinkList args, int flags, int defpath)
 		    _exit(127);
 		}
 	    } else {
-		for (pp = path; pp < cn->u.name; pp++) {
+		for (pp = cmdpath; pp < cn->u.name; pp++) {
 		    if (!**pp || (**pp == '.' && (*pp)[1] == '\0')) {
 			ee = zexecve(arg0, argv, newenvp);
 			if (isgooderr(ee, *pp))
@@ -833,7 +817,7 @@ execute(LinkList args, int flags, int defpath)
 		eno = ee;
 	}
 execute_skip_exec:
-	for (pp = path; *pp; pp++)
+	for (pp = expandpath(path); *pp; pp++)
 	    if (!(*pp)[0] || ((*pp)[0] == '.' && !(*pp)[1])) {
 		ee = zexecve(arg0, argv, newenvp);
 		if (isgooderr(ee, *pp))
@@ -889,7 +873,7 @@ findcmd(char *arg0, int docopy, int default_path)
     }
     cn = (Cmdnam) cmdnamtab->getnode(cmdnamtab, arg0);
     if (!cn && isset(HASHCMDS))
-	cn = hashcmd(arg0, path);
+	cn = hashcmd(arg0, cmdpath);
     if ((int) ztrlen(arg0) >= PATH_MAX)
 	return NULL;
     if ((s = strchr(arg0, '/'))) {
@@ -907,7 +891,7 @@ findcmd(char *arg0, int docopy, int default_path)
 		nn[0] = '\0';
 	    }
 	} else {
-	    for (pp = path; pp < cn->u.name; pp++) {
+	    for (pp = cmdpath; pp < cn->u.name; pp++) {
 		if (**pp != '/') {
 		    z = buf;
 		    if (**pp) {
@@ -929,7 +913,7 @@ findcmd(char *arg0, int docopy, int default_path)
 	}
 	RET_IF_COM(nn);
     }
-    for (pp = path; *pp; pp++) {
+    for (pp = expandpath(path); *pp; pp++) {
 	z = buf;
 	if (**pp) {
 	    struncpy(&z, *pp, sizeof(buf) - 1);
@@ -3569,7 +3553,7 @@ execcmd_exec(Estate state, Execcmd_params eparams,
 	    hn = cmdnamtab->getnode(cmdnamtab, cmdarg);
 	    if (hn && trycd && !isreallycom((Cmdnam)hn)) {
 		if (!(((Cmdnam)hn)->node.flags & HASHED)) {
-		    checkpath = path;
+		    checkpath = cmdpath;
 		    dohashcmd = 1;
 		}
 		cmdnamtab->removenode(cmdnamtab, cmdarg);

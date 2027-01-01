@@ -74,7 +74,7 @@ zshterm.h: ../config.h
 	fi
 
 zshpaths.h: Makemod $(CONFIG_INCS)
-	@echo '#define MODULE_DIR "'$(MODDIR)'"' > zshpaths.h.tmp
+	@echo '#define MODULE_DIR "'$(modsearchdir)'"' > zshpaths.h.tmp
 	@if test x$(sitescriptdir) != xno; then \
 	  echo '#define SITESCRIPT_DIR "'$(sitescriptdir)'"' >> zshpaths.h.tmp; \
 	fi

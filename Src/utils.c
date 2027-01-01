@@ -29,6 +29,7 @@
 
 #include "zsh.mdh"
 #include "utils.pro"
+#include <glob.h>
 
 /* name of script being sourced */
 
@@ -746,6 +747,32 @@ zwcwidth(wint_t wc)
 #endif /* MULTIBYTE_SUPPORT */
 
 /*
+ * The directories of the search path pp: of an element with a component
+ * that is "*", a directory of every package, those that there are, as
+ * execvp finds them (glibc's GLOB_PATHS).  The result is in the heap.
+ */
+/**/
+mod_export char **
+expandpath(char **pp)
+{
+    LinkList l = newlinklist();
+
+    for (; *pp; pp++) {
+	glob_t g;
+	size_t i;
+
+	if (!strchr(*pp, '*')) {
+	    addlinknode(l, dupstring(*pp));
+	} else if (glob(unmeta(*pp), GLOB_PATHS | GLOB_ONLYDIR, NULL, &g) == 0) {
+	    for (i = 0; i < g.gl_pathc; i++)
+		addlinknode(l, metafy(g.gl_pathv[i], -1, META_HEAPDUP));
+	    globfree(&g);
+	}
+    }
+    return hlinklist2array(l, 0);
+}
+
+/*
  * Search the path for prog and return the file name.
  * The returned value is unmetafied and in the unmeta storage
  * area (N.B. should be duplicated if not used immediately and not
@@ -762,14 +789,14 @@ pathprog(char *prog, char **namep)
     size_t ppmaxlen = 0;
     struct stat st;
 
-    for (pp = path; *pp; pp++)
+    for (pp = expandpath(path); *pp; pp++)
     {
 	size_t len = strlen(*pp);
 	if (len > ppmaxlen)
 	    ppmaxlen = len;
     }
     buf = zhalloc(ppmaxlen + strlen(prog) + 2);
-    for (pp = path; *pp; pp++) {
+    for (pp = expandpath(path); *pp; pp++) {
 	sprintf(buf, "%s/%s", *pp, prog);
 	funmeta = unmeta(buf);
 	if (access(funmeta, F_OK) == 0 &&
@@ -3253,7 +3280,7 @@ spckword(char **s, int hist, int cmd, int ask)
 		zbeep();
 		x = getquery("nyae", 0);
 		if (cmd && x == 'n')
-		    pathchecked = path;
+		    pathchecked = cmdpath;
 	    } else
 		x = 'n';
 	} else

@@ -3997,7 +3997,7 @@ bin_whence(char *nam, char **argv, Options ops, int func)
 	    char **pp, *buf;
 
 	    pushheap();
-	    for (pp = path; *pp; pp++) {
+	    for (pp = expandpath(path); *pp; pp++) {
 		if (**pp) {
 		    buf = zhtricat(*pp, "/", *argv);
 		} else buf = dupstring(*argv);
@@ -4186,7 +4186,7 @@ bin_hash(char *name, char **argv, Options ops, UNUSED(int func))
 		    returnval = 1;
 		}
 	    } else {
-		if (!hashcmd(asg->name, path)) {
+		if (!hashcmd(asg->name, cmdpath)) {
 		    zwarnnam(name, "no such command: %s", asg->name);
 		    returnval = 1;
 		}
@@ -5962,7 +5962,7 @@ bin_dot(char *name, char **argv, UNUSED(Options ops), UNUSED(int func))
 		    isset(PATHDIRS) && diddot < 2 && dotdot == 0)) {
 	    pushheap();
 	    /* search path for script */
-	    for (t = path; *t; t++) {
+	    for (t = expandpath(path); *t; t++) {
 		if (!(*t)[0] || ((*t)[0] == '.' && !(*t)[1])) {
 		    if (diddot)
 			continue;

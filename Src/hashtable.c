@@ -589,7 +589,12 @@ bin_hashinfo(UNUSED(char *nam), UNUSED(char **args), UNUSED(Options ops), UNUSED
 /**/
 mod_export HashTable cmdnamtab;
  
-/* how far we've hashed the PATH so far */
+/* the directories of PATH that it holds commands of: expandpath(path) */
+
+/**/
+mod_export char **cmdpath;
+
+/* how far we've hashed cmdpath so far */
  
 /**/
 mod_export char **pathchecked;
@@ -615,7 +620,7 @@ createcmdnamtable(void)
     cmdnamtab->freenode    = freecmdnamnode;
     cmdnamtab->printnode   = printcmdnamnode;
 
-    pathchecked = path;
+    pathchecked = cmdpath = zarrdup(expandpath(path));
 }
 
 /**/
@@ -623,7 +628,8 @@ static void
 emptycmdnamtable(HashTable ht)
 {
     emptyhashtable(ht);
-    pathchecked = path;
+    freearray(cmdpath);
+    pathchecked = cmdpath = zarrdup(expandpath(path));
 }
 
 /* Add all commands in a given directory *
