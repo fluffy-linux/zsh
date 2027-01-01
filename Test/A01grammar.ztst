@@ -121,7 +121,7 @@
 >foo
 >f*
 
-  (exec /bin/sh; echo bar)
+  (exec /sw/bash/bin/sh; echo bar)
 0:`exec' precommand modifier
 
   (exec -l $ZTST_testdir/../Src/zsh -fc 'echo $0' | sed 's%/.*/%%' )
@@ -149,13 +149,13 @@
 0:`exec' with -a option from expansion
 >/bin/WHOOOSH
 
-  (export FOO=bar; exec -c /bin/sh -c 'echo x${FOO}x')
+  (export FOO=bar; exec -c /sw/bash/bin/sh -c 'echo x${FOO}x')
 0:`exec' with -c option
 >xx
 
-  (\exec /bin/sh -c 'echo Test one'; print Not reached)
-  ('exec' /bin/sh -c 'echo Test two'; print Not reached)
-  (\exec -c /bin/sh -c 'echo Test three'; print Not reached)
+  (\exec /sw/bash/bin/sh -c 'echo Test one'; print Not reached)
+  ('exec' /sw/bash/bin/sh -c 'echo Test two'; print Not reached)
+  (\exec -c /sw/bash/bin/sh -c 'echo Test three'; print Not reached)
 0:precommand modifiers with quotes
 >Test one
 >Test two
@@ -689,7 +689,7 @@
 >1
 
   mkdir test_path_script
-  print "#!/bin/sh\necho Found the script." >test_path_script/myscript
+  print "#!/sw/bash/bin/sh\necho Found the script." >test_path_script/myscript
   chmod u+x test_path_script/myscript
   path=($PWD/test_path_script $path)
   export PATH

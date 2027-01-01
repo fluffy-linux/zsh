@@ -1,9 +1,9 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 fndir=$DESTDIR$fndir
 scriptdir=$DESTDIR$scriptdir
 
-/bin/sh $sdir_top/mkinstalldirs $fndir || exit 1;
+/sw/bash/bin/sh $sdir_top/mkinstalldirs $fndir || exit 1;
 
 allfuncs="`grep ' functions=.' ${dir_top}/config.modules |
   sed -e '/^#/d' -e '/ link=no/d' -e 's/^.* functions=//'`"
@@ -48,7 +48,7 @@ for file in $allfuncs; do
     fi
     basename=`basename $file`
     ok=0
-    if test -d $instdir || /bin/sh $sdir_top/mkinstalldirs $instdir; then
+    if test -d $instdir || /sw/bash/bin/sh $sdir_top/mkinstalldirs $instdir; then
       if sed "s|@runhelpdir@|$runhelpdir|" <$sdir_top/$file \
         >installfnsdir/$basename; then
 	if $INSTALL_DATA installfnsdir/$basename $instdir; then

@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 #
 # mkbltnmlst.sh: generate boot code for linked-in modules
 #

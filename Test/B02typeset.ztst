@@ -71,23 +71,23 @@
   }
   scope10() {
     export outer=outer
-    /bin/sh -fc 'echo $outer'
+    /sw/bash/bin/sh -fc 'echo $outer'
     typeset -p outer
     typeset -m outer
     typeset +m outer
   }
   scope11() {
     typeset -x outer=outer
-    /bin/sh -fc 'echo $outer'
+    /sw/bash/bin/sh -fc 'echo $outer'
   }
   scope12() {
     local -x outer=inner
-    /bin/sh -fc 'echo $outer'
+    /sw/bash/bin/sh -fc 'echo $outer'
   }
   scope13() {
     local -xT OUTER outer
     outer=(i n n e r)
-    /bin/sh -fc 'echo $OUTER'
+    /sw/bash/bin/sh -fc 'echo $OUTER'
     typeset -p OUTER outer
     typeset -m OUTER outer
     typeset +m OUTER outer

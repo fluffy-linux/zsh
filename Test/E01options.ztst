@@ -816,8 +816,8 @@
   typeset -a oldpath
   oldpath=($path)
   mkdir pdt_topdir pathtestdir pdt_topdir/pathtestdir
-  print "#!/bin/sh\necho File in upper dir" >pathtestdir/findme
-  print "#!/bin/sh\necho File in lower dir" >pdt_topdir/pathtestdir/findme
+  print "#!/sw/bash/bin/sh\necho File in upper dir" >pathtestdir/findme
+  print "#!/sw/bash/bin/sh\necho File in lower dir" >pdt_topdir/pathtestdir/findme
   chmod u+x pathtestdir/findme pdt_topdir/pathtestdir/findme
   pathtestdir/findme
   rm -f pathtestdir/findme

@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # mkmakemod.sh: generate Makefile.in files for module building
 #

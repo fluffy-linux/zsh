@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 # mkinstalldirs --- make directory hierarchy
 
 scriptversion=2006-05-11.19

@@ -562,7 +562,7 @@
 >association-local
 
  A=(first second)
- A="${A[*]}" /bin/sh -c 'echo $A'
+ A="${A[*]}" /sw/bash/bin/sh -c 'echo $A'
  print -l "${A[@]}"
 0:command execution with assignments shadowing array parameter
 >first second
@@ -571,7 +571,7 @@
 
  setopt ksharrays
  A=(first second)
- A="${A[*]}" /bin/sh -c 'echo $A'
+ A="${A[*]}" /sw/bash/bin/sh -c 'echo $A'
  print -l "${A[@]}"
  unsetopt ksharrays
 0:command execution with assignments shadowing array parameter with ksharrays
